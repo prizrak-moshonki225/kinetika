@@ -131,6 +131,18 @@
       margin-left: 10px;
     }
 
+    .btn-reset {
+      background: transparent;
+      color: var(--muted);
+      border-color: var(--border);
+      font-weight: 600;
+    }
+
+    .btn-reset:hover {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
     .section {
       padding: 60px 0;
     }
@@ -149,7 +161,7 @@
     .sub {
       color: var(--muted);
       margin-bottom: 28px;
-      max-width: 620px;
+      max-width: 640px;
     }
 
     .grid-3 {
@@ -175,7 +187,7 @@
       margin-top: auto;
     }
 
-    .card p, .card li {
+    .card p {
       color: var(--muted);
       font-size: 0.93rem;
     }
@@ -185,14 +197,14 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 22px;
-      max-width: 680px;
+      max-width: 720px;
     }
 
     .options {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin: 14px 0 20px;
+      margin: 14px 0 18px;
     }
 
     .chip {
@@ -212,6 +224,13 @@
       font-weight: 600;
     }
 
+    .selected-list {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 16px;
+      min-height: 24px;
+    }
+
     .estimate {
       display: flex;
       flex-wrap: wrap;
@@ -223,9 +242,16 @@
     }
 
     .estimate-val {
-      font-size: 1.4rem;
+      font-size: 1.45rem;
       font-weight: 700;
       color: var(--accent);
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
     }
 
     .footer {
@@ -275,7 +301,7 @@
         <span class="pill">Демо-сторінка • Локальний сервіс</span>
         <h1>Швидка діагностика та ремонт без зайвої тяганини</h1>
         <p>
-          Приклад односторінника для майстерні або локального сервісу: чіткі картки послуг, інтерактивний підбір вартості та прямий перехід у Telegram.
+          Приклад односторінника для майстерні або локального сервісу: чіткі картки послуг, підсумок кількох робіт у калькуляторі та прямий перехід у Telegram.
         </p>
         <a href="#calc" class="btn">Прикинути вартість</a>
         <a href="../" class="btn btn-ghost">Назад до KINETIC.WEB</a>
@@ -308,29 +334,35 @@
 
     <section id="calc" class="section">
       <div class="container">
-        <h2>Швидкий калькулятор</h2>
-        <p class="sub">Обери пункт — сума оновиться миттєво, а кнопка підтягне обрану задачу в чат.</p>
+        <h2>Калькулятор вартості</h2>
+        <p class="sub">Натискай на кілька послуг, щоб скласти загальну суму. Повторний клік знімає пункт.</p>
         <div class="calc-box">
-          <div>Оберіть потрібну роботу:</div>
+          <div>Оберіть потрібні роботи:</div>
           <div class="options" id="serviceOptions">
-            <button type="button" class="chip active" data-title="Заміна дисплейного модуля" data-price="від 600 грн">
-              Дисплейний модуль
+            <button type="button" class="chip active" data-title="Дисплейний модуль" data-price="600">
+              Дисплейний модуль (+600 грн)
             </button>
-            <button type="button" class="chip" data-title="Заміна батареї" data-price="від 450 грн">
-              Батарея
+            <button type="button" class="chip" data-title="Батарея" data-price="450">
+              Батарея (+450 грн)
             </button>
-            <button type="button" class="chip" data-title="Прошивка / налаштування" data-price="від 350 грн">
-              Прошивка / софт
+            <button type="button" class="chip" data-title="Прошивка / софт" data-price="350">
+              Прошивка / софт (+350 грн)
             </button>
           </div>
+
+          <div class="selected-list" id="selectedSummary"></div>
+
           <div class="estimate">
             <div>
-              <div id="selectedName" style="font-weight: 600;">Заміна дисплейного модуля</div>
-              <div id="selectedPrice" class="estimate-val">від 600 грн</div>
+              <div style="font-size: 0.85rem; color: var(--muted);">Орієнтовна сума разом:</div>
+              <div id="totalPrice" class="estimate-val">від 600 грн</div>
             </div>
-            <a id="tgOrderBtn" href="https://t.me/kinetik_web" target="_blank" rel="noopener noreferrer" class="btn">
-              Написати в Telegram
-            </a>
+            <div class="actions-row">
+              <button type="button" id="resetBtn" class="btn btn-reset">Скинути</button>
+              <a id="tgOrderBtn" href="https://t.me/kinetik_web" target="_blank" rel="noopener noreferrer" class="btn">
+                Написати в Telegram
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -347,26 +379,10 @@
   <script>
     const TG_USER = "kinetik_web";
     const chips = document.querySelectorAll(".chip");
-    const nameEl = document.getElementById("selectedName");
-    const priceEl = document.getElementById("selectedPrice");
+    const summaryEl = document.getElementById("selectedSummary");
+    const totalEl = document.getElementById("totalPrice");
+    const resetBtn = document.getElementById("resetBtn");
     const tgBtn = document.getElementById("tgOrderBtn");
 
-    function updateEstimate(title, price) {
-      nameEl.textContent = title;
-      priceEl.textContent = price;
-      const msg = `Вітаю! Потрібна консультація щодо задачі: ${title} (${price})`;
-      tgBtn.href = `https://t.me/${TG_USER}?text=${encodeURIComponent(msg)}`;
-    }
-
-    updateEstimate("Заміна дисплейного модуля", "від 600 грн");
-
-    chips.forEach((chip) => {
-      chip.addEventListener("click", () => {
-        chips.forEach((c) => c.classList.remove("active"));
-        chip.classList.add("active");
-        updateEstimate(chip.dataset.title, chip.dataset.price);
-      });
-    });
-  </script>
-</body>
-</html>
+    function recalculate() {
+      const activeChips = [...chips].filter((chip) => chip.classList
