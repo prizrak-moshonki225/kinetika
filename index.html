@@ -3,151 +3,171 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KINETIC LAB — Швидкі вебрішення та інтерактивні сторінки</title>
+  <title>KINETIC.WEB — Лендінги та інтерактивні сторінки</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="topbar">
-  <div class="container topbar-inner">
-    <a href="#" class="logo">
-      <img src="KINETIC logo.png" alt="KINETIC" class="logo-img" />
-      <span>KINETIC<span>.</span>WEB</span>
-    </a>
-    <nav class="nav">
-      <a href="#features">Можливості</a>
-      <a href="#cases">Формати</a>
-      <a href="#faq">Питання</a>
-      <a href="#contact" class="btn btn-sm">Замовити</a>
-    </nav>
-  </div>
-</header>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="logo">
+        <img src="KINETIC logo.png" alt="KINETIC logo" class="logo-img" />
+        <span class="logo-text">KINETIC<span>.WEB</span></span>
+      </a>
+      <nav class="nav">
+        <a href="#demos">Демо</a>
+        <a href="#pricing">Формати</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact" class="btn btn-sm">Замовити</a>
+      </nav>
+    </div>
+  </header>
 
   <main>
     <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <span class="badge">Чистий HTML / CSS / JS • Швидкий запуск</span>
-          <h1>Вебсторінки без зайвого важкого мотлоху</h1>
-          <p class="hero-text">
-            Збираємо зрозумілі лендінги, промо-сторінки та інтерактивні проєкти під конкретну задачу.
-            Адаптивно під ПК і телефон, швидко вантажиться та легко правиться під твої ідеї.
-          </p>
-          <div class="hero-actions">
-            <a href="#contact" class="btn">Обговорити задачу</a>
-            <a href="#cases" class="btn btn-ghost">Подивитися формати</a>
-          </div>
-        </div>
-
-        <div class="hero-card">
-          <div class="hero-card-top">
-            <span class="dot red"></span>
-            <span class="dot yellow"></span>
-            <span class="dot green"></span>
-            <span class="card-label">build-preview.html</span>
-          </div>
-          <div class="stats">
-            <div class="stat-box">
-              <strong>1–3 дні</strong>
-              <span>Типовий термін збірки</span>
-            </div>
-            <div class="stat-box">
-              <strong>100%</strong>
-              <span>Адаптив під мобілки</span>
-            </div>
-            <div class="stat-box">
-              <strong>0 зайвих</strong>
-              <span>Важких фреймворків</span>
-            </div>
-            <div class="stat-box">
-              <strong>GitHub</strong>
-              <span>Легко залити й показати</span>
-            </div>
-          </div>
+      <div class="container">
+        <p class="badge">HTML • CSS • JS • Швидкий запуск</p>
+        <h1>Лендінги та сторінки, які працюють без зайвого тягару</h1>
+        <p class="hero-desc">
+          Верстаю чисті адаптивні односторінкові сайти, візитки та інтерактивні сторінки з переходом у Telegram. Без важких конструкторів і зайвої води.
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn">Обговорити задачу</a>
+          <a href="#demos" class="btn btn-ghost">Дивитись демо</a>
         </div>
       </div>
     </section>
 
-    <section id="features" class="section">
+    <section id="demos" class="section">
       <div class="container">
-        <div class="section-head">
-          <h2>Що входить у середній лендінг</h2>
-          <p>Чітка структура замість хаосу — кожен блок закриває свою задачу.</p>
+        <h2>Демо-сторінки</h2>
+        <p class="section-sub">
+          Сьогодні запускаємо перше демо — посилання активне одразу, а наступні картки додамо у той самий блок.
+        </p>
+
+        <div class="grid-3">
+          <article class="card demo-card">
+            <span class="tag tag-live">Демо #1 • Сьогодні</span>
+            <h3>Лендінг для локальної послуги</h3>
+            <p>
+              Односторінник під майстра, студію чи сервіс: переваги, блоки послуг, адаптив під телефон і кнопка заявки в Telegram.
+            </p>
+            <div class="card-footer">
+              <a href="./demo-1/" target="_blank" rel="noopener noreferrer" class="btn btn-sm">
+                Відкрити демо #1
+              </a>
+            </div>
+          </article>
+
+          <article class="card demo-card">
+            <span class="tag tag-soon">Демо #2 • Незабаром</span>
+            <h3>Промо-сторінка / подія</h3>
+            <p>
+              Динамічна сторінка під запуск проєкту, івент або продукт із акцентом на візуал, таймлайн і швидку конверсію.
+            </p>
+            <div class="card-footer">
+              <span class="muted-link">Додамо наступним кроком</span>
+            </div>
+          </article>
+
+          <article class="card demo-card">
+            <span class="tag tag-soon">Демо #3 • На черзі</span>
+            <h3>Міні-візитка / каталог</h3>
+            <p>
+              Компактна картка бізнесу чи фахівця з тарифами, прикладами і прямою формою під готову заявку в чат.
+            </p>
+            <div class="card-footer">
+              <span class="muted-link">Додамо наступним кроком</span>
+            </div>
+          </article>
         </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section section-alt">
+      <div class="container">
+        <h2>Формати та умови</h2>
+        <p class="section-sub">
+          Чіткі рамки на старті: без розтягування на місяць і незрозумілих доплат за кожну дрібницю.
+        </p>
 
         <div class="grid-3">
           <article class="card">
-            <h3>Сильний перший екран</h3>
-            <p>Одразу пояснює суть проєкту, ключову вигоду та веде користувача до головної дії без зайвого скролу.</p>
+            <span class="tag">Старт</span>
+            <h3>Сторінка-візитка</h3>
+            <p class="price">від 400 грн</p>
+            <ul class="list">
+              <li>1 екран або коротка сторінка</li>
+              <li>Адаптив під ПК і смартфон</li>
+              <li>Кнопка / форма на @kinetik_web</li>
+              <li>Термін: 1–2 дні</li>
+            </ul>
           </article>
-          <article class="card">
-            <h3>Адаптивна верстка</h3>
-            <p>Коректно виглядає на широких екранах, ноутбуках і смартфонах — без поїхавших блоків і горизонтального скролу.</p>
-          </article>
-          <article class="card">
-            <h3>Живі інтерактиви</h3>
-            <p>Плавні переходи, перемикачі, акордеони або модальні вікна на чистому JavaScript без просідань.</p>
-          </article>
-        </div>
-      </div>
-    </section>
 
-    <section id="cases" class="section section-alt">
-      <div class="container">
-        <div class="section-head">
-          <h2>Під які задачі підходить формат</h2>
-          <p>Обери готовий напрямок або адаптуй під свій проєкт.</p>
-        </div>
+          <article class="card card-accent">
+            <span class="tag tag-live">Основний</span>
+            <h3>Лендінг під задачу</h3>
+            <p class="price">від 900 грн</p>
+            <ul class="list">
+              <li>Повноцінна структура секцій</li>
+              <li>Інтерактив на JS (FAQ, форма, стани)</li>
+              <li>Публікація на GitHub Pages</li>
+              <li>Термін: 2–4 дні</li>
+            </ul>
+          </article>
 
-        <div class="grid-2">
-          <div class="case-box">
-            <span class="tag">01 / Промо та сервіси</span>
-            <h3>Сторінка продукту або інструменту</h3>
-            <p>Презентація ідеї, списку функцій, сценаріїв використання та швидкий перехід у чат чи форму зворотного зв'язку.</p>
-          </div>
-          <div class="case-box">
-            <span class="tag">02 / Івенти та спільноти</span>
-            <h3>Інтерактивна сторінка під подію чи проєкт</h3>
-            <p>Атмосферне оформлення, картки учасників або етапів, інтерактивні блоки та зручна навігація.</p>
-          </div>
+          <article class="card">
+            <span class="tag">Правки / Доробка</span>
+            <h3>Кастомний блок або фікс</h3>
+            <p class="price">від 250 грн</p>
+            <ul class="list">
+              <li>Додавання секцій чи форм</li>
+              <li>Виправлення верстки та адаптиву</li>
+              <li>Підключення кнопок і посилань</li>
+              <li>Термін: від кількох годин</li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
 
     <section id="faq" class="section">
       <div class="container narrow">
-        <div class="section-head">
-          <h2>Часті питання</h2>
-          <p>Коротко про процес і правки.</p>
-        </div>
+        <h2>Питання та відповіді</h2>
 
         <div class="faq-list">
           <div class="faq-item">
-            <button class="faq-question" type="button">
-              <span>Скільки блоків зазвичай входить у сторінку?</span>
-              <span class="faq-icon">+</span>
+            <button type="button" class="faq-question">
+              Як відбувається оплата та старт роботи?
+              <span>+</span>
             </button>
             <div class="faq-answer">
-              <p>Найчастіше від 4 до 6 логічних секцій: шапка, головний екран, переваги/фічі, приклади або формат роботи, FAQ та блок зв'язку.</p>
+              <p>
+                Фіксуємо задачу і терміни в переписці, беремо передоплату 50% перед стартом верстки, решту — після перевірки готового результату.
+              </p>
             </div>
           </div>
 
           <div class="faq-item">
-            <button class="faq-question" type="button">
-              <span>Чи можна потім самостійно змінити текст або посилання?</span>
-              <span class="faq-icon">+</span>
+            <button type="button" class="faq-question">
+              Де потім буде лежати сайт?
+              <span>+</span>
             </button>
             <div class="faq-answer">
-              <p>Так, код розбитий на зрозумілі файли та блоки — тексти й посилання легко замінити навіть у звичайному текстовому редакторі.</p>
+              <p>
+                Можу одразу запустити на GitHub Pages з безкоштовним HTTPS або передати чистий архів з HTML, CSS та JS для завантаження на твій хостинг.
+              </p>
             </div>
           </div>
 
           <div class="faq-item">
-            <button class="faq-question" type="button">
-              <span>Де можна безкоштовно опублікувати готовий лендінг?</span>
-              <span class="faq-icon">+</span>
+            <button type="button" class="faq-question">
+              Що потрібно скинути для старту?
+              <span>+</span>
             </button>
             <div class="faq-answer">
-              <p>Найпростіше — на GitHub Pages. Заливаєш файли в репозиторій і одразу отримуєш робоче посилання для клієнтів чи друзів.</p>
+              <p>
+                Коротко опиши, що за проєкт, які блоки потрібні, чи є тексти/картинки та приклад сайту, стиль якого подобається.
+              </p>
             </div>
           </div>
         </div>
@@ -156,37 +176,38 @@
 
     <section id="contact" class="section section-alt">
       <div class="container narrow">
-        <div class="contact-box">
-          <h2>Є ідея для сторінки?</h2>
-          <p>
-            Напиши напряму в Telegram: <strong>@kinetik_web</strong> або заповни форму нижче — підготуємо текст заявки та відкриємо чат.
-          </p>
+        <h2>Залишити заявку</h2>
+        <p class="section-sub">
+          Заповни поля — сформується готове повідомлення з переходом у Telegram на <strong>@kinetik_web</strong>.
+        </p>
 
-          <div class="hero-actions" style="margin-top: 14px;">
-            <a href="https://t.me/kinetik_web" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
-              Написати в Telegram (@kinetik_web)
-            </a>
-          </div>
+        <form id="briefForm" class="card form">
+          <label class="field">
+            <span>Як тебе звати або який @username</span>
+            <input type="text" id="nameInput" placeholder="Наприклад: Олександр / @alex" required />
+          </label>
 
-          <form id="briefForm" class="form">
-            <div class="form-row">
-              <input type="text" id="nameInput" placeholder="Твоє ім'я або нік" required />
-              <input type="text" id="contactInput" placeholder="Telegram або контакт" required />
-            </div>
-            <textarea id="taskInput" rows="4" placeholder="Коротко опиши сторінку: тема, приблизна кількість блоків, що має бути на кнопках..." required></textarea>
-            <button type="submit" class="btn">Відправити в Telegram</button>
-          </form>
+          <label class="field">
+            <span>Контакт для зв'язку</span>
+            <input type="text" id="contactInput" placeholder="Telegram, телефон або пошта" required />
+          </label>
 
+          <label class="field">
+            <span>Що потрібно зробити і в які терміни</span>
+            <textarea id="taskInput" rows="4" placeholder="Потрібен лендінг під послугу + форма заявки, бажано за 2-3 дні" required></textarea>
+          </label>
+
+          <button type="submit" class="btn">Сформувати заявку в Telegram</button>
           <div id="formResult" class="form-result" hidden></div>
-        </div>
+        </form>
       </div>
     </section>
   </main>
 
   <footer class="footer">
     <div class="container footer-inner">
-      <span>KINETIC.WEB • Приклад лендінгу на HTML / CSS / JS</span>
-      <a href="#">Нагору ↑</a>
+      <span>KINETIC.WEB • HTML / CSS / JS</span>
+      <a href="https://t.me/kinetik_web" target="_blank" rel="noopener noreferrer">@kinetik_web</a>
     </div>
   </footer>
 
