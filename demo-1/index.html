@@ -377,12 +377,50 @@
   </footer>
 
   <script>
-    const TG_USER = "kinetik_web";
-    const chips = document.querySelectorAll(".chip");
-    const summaryEl = document.getElementById("selectedSummary");
-    const totalEl = document.getElementById("totalPrice");
-    const resetBtn = document.getElementById("resetBtn");
-    const tgBtn = document.getElementById("tgOrderBtn");
+    (function () {
+      const TG_USER = "kinetik_web";
+      const chips = Array.from(document.querySelectorAll(".chip"));
+      const summaryEl = document.getElementById("selectedSummary");
+      const totalEl = document.getElementById("totalPrice");
+      const resetBtn = document.getElementById("resetBtn");
+      const tgBtn = document.getElementById("tgOrderBtn");
 
-    function recalculate() {
-      const activeChips = [...chips].filter((chip) => chip.classList
+      if (!chips.length || !summaryEl || !totalEl || !resetBtn || !tgBtn) return;
+
+      function recalculate() {
+        const activeChips = chips.filter((chip) => chip.classList.contains("active"));
+        const total = activeChips.reduce((sum, chip) => sum + (Number(chip.dataset.price) || 0), 0);
+
+        if (activeChips.length === 0) {
+          summaryEl.textContent = "Нічого не обрано — вибери одну або кілька послуг вище.";
+          totalEl.textContent = "0 грн";
+          const msg = "Вітаю! Потрібна консультація щодо ремонту.";
+          tgBtn.href = "https://t.me/" + TG_USER + "?text=" + encodeURIComponent(msg);
+          return;
+        }
+
+        const names = activeChips.map((chip) => chip.dataset.title);
+        summaryEl.textContent = "Обрано (" + activeChips.length + "): " + names.join(" + ");
+        totalEl.textContent = "від " + total + " грн";
+
+        const msg = "Вітаю! Потрібен прорахунок по задачах: " + names.join(", ") + " (орієнтовно від " + total + " грн)";
+        tgBtn.href = "https://t.me/" + TG_USER + "?text=" + encodeURIComponent(msg);
+      }
+
+      chips.forEach((chip) => {
+        chip.addEventListener("click", function () {
+          this.classList.toggle("active");
+          recalculate();
+        });
+      });
+
+      resetBtn.addEventListener("click", function () {
+        chips.forEach((chip) => chip.classList.remove("active"));
+        recalculate();
+      });
+
+      recalculate();
+    })();
+  </script>
+</body>
+</html>
